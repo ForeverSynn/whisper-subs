@@ -1823,6 +1823,10 @@ namespace WhisperSubs.Controller
                         resolvedPrimary = detectedLang;
                         _logger.LogInformation("Resolved primary language for forced subs via whisper: {Language}", resolvedPrimary);
                     }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                        throw; // a stopped run is a cancellation, not "cannot determine the primary language"
+                    }
                     catch (Exception ex)
                     {
                         _logger.LogWarning(ex, "Cannot determine primary language for forced subtitles of {ItemName} — " +
@@ -2045,6 +2049,10 @@ namespace WhisperSubs.Controller
                             forcedSrt.Append(offsetContent);
                             entryNum += WhisperProvider.CountSrtEntries(srtContent);
                         }
+                    }
+                    catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                    {
+                        throw; // a stopped run is not a failed segment; the outer catch logs the cancellation
                     }
                     catch (Exception ex)
                     {
