@@ -1,0 +1,10 @@
+# lsheardo: default gitleaks rules, minus two known false positives.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake keys planted by the error-sanitizer tests, and an Actions cache key"
+paths = [
+  '''^WhisperSubs\.Tests/UpstreamErrorSanitizerTests\.cs$''',
+  '''^\.github/workflows/build-release\.yml$''',
+]
